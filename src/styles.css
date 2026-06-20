@@ -1,0 +1,153 @@
+:root {
+  --paper: #f5f5f0;
+  --ink: #181818;
+  --ink-soft: #181818a0;
+  --ink-faint: #18181840;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono",
+    Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  mix-blend-mode: difference;     /* stays legible over light + dark cells */
+  color: #f5f5f0;
+}
+.nav-brand span { opacity: 0.5; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { opacity: 0.85; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; }
+
+/* ---------- Particle hero ---------- */
+.ph-wrap {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+.ph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;     /* keep vertical scroll on touch */
+}
+.ph-meta {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  pointer-events: none;
+}
+.hero-role { font-size: 12px; letter-spacing: 0.18em; color: var(--ink-soft); }
+.hero-hint {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* ---------- Sections ---------- */
+main { position: relative; z-index: 2; background: var(--paper); }
+.section { padding: 96px 28px; max-width: 1200px; margin: 0 auto; }
+.eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+.section-head h2 {
+  font-weight: 500;
+  font-size: clamp(28px, 5vw, 52px);
+  letter-spacing: -0.01em;
+  margin: 0 0 48px;
+}
+
+/* ---------- Projects ---------- */
+.project-grid { display: flex; flex-direction: column; gap: 64px; }
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) 1fr;
+  gap: 32px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.project.is-visible { opacity: 1; transform: none; }
+.project:nth-child(even) .project-frame { order: 2; }
+
+.project-frame {
+  border: 1px solid var(--ink-faint);
+  padding: 14px;
+  background: #111;
+  overflow: hidden;
+}
+.project-thumb {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.05;
+  white-space: pre;
+  color: #f5f5f0;
+}
+.project-info { display: flex; flex-direction: column; gap: 6px; }
+.project-no { font-size: 12px; color: var(--ink-soft); letter-spacing: 0.2em; }
+.project-info h3 { margin: 0; font-weight: 500; font-size: clamp(22px, 3vw, 34px); }
+.project-tag { font-size: 13px; color: var(--ink-soft); letter-spacing: 0.06em; }
+.project-year { font-size: 12px; color: var(--ink-faint); }
+
+/* ---------- About / Contact ---------- */
+.about-text {
+  font-size: clamp(18px, 2.6vw, 26px);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0;
+}
+.contact { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.contact-mail {
+  font-size: clamp(28px, 6vw, 64px);
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--ink-faint);
+  padding-bottom: 6px;
+}
+.contact-mail:hover { border-color: var(--ink); }
+.contact-links { display: flex; gap: 24px; font-size: 12px; letter-spacing: 0.18em; }
+.contact-links a { color: var(--ink-soft); }
+.contact-links a:hover { color: var(--ink); }
+.colophon { font-size: 11px; letter-spacing: 0.12em; color: var(--ink-faint); margin-top: 40px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .project { grid-template-columns: 1fr; }
+  .project:nth-child(even) .project-frame { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project { transition: none; opacity: 1; transform: none; }
+}
